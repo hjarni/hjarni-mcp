@@ -91,11 +91,15 @@ Setup guides: [Cursor](https://hjarni.com/docs/connect-cursor-mcp) &middot; [Cop
 
 ## Access and agent tokens
 
-OAuth sign-in connections use the access of the connected Hjarni account, including its authorized team and shared notes. Naming one folder in a prompt or adding folder instructions does not restrict that connection's access.
+ChatGPT and Claude OAuth sign-in connections can be **limited to selected folders, read-only, or both**, on every Hjarni plan. Hjarni enforces these grants when tools read or change notes; naming a folder in a prompt or adding folder instructions does not restrict access.
 
-For compatible clients such as Claude Code or Cursor, create an [agent token](https://hjarni.com/docs/agent-tokens) in **Settings > Connections** and grant **no access**, **read**, or **write** at a space or folder. Grants inherit down the tree and can be overridden below it; an agent cannot exceed your own access. Each token can have its own instructions and identity in history. Use the token as a Bearer credential instead of the regular OAuth connection.
+- **At sign-in:** choose **Only folders you choose** and/or **Read only** when these choices are offered. First-note onboarding may show setup instead; the [permissions walkthrough](https://hjarni.com/docs/privacy-and-permissions#limit-ai-access) explains how to choose limits before allowing access and verify refused reads and writes.
+- **For an existing session:** open **Settings > Connections**, expand the assistant's row, identify the session using **Signed in** and **Last used**, then choose **Edit > Only what you choose** and save its folder grants. Each session has separate access; repeat for every session you intend to limit.
+- **New sign-ins, including reconnects, default to Everything you can reach.** Previous limits are not copied. Choose the folder and read-only limits again before allowing access. Full-access connections reach the account's authorized personal, team, and shared notes.
 
-Restricted tokens see a narrower tool list and cannot use account-wide management tools or the note panel. They still expose a few account-wide details, including your profile, and brain instructions unless disabled for that token; the [agent-token reference](https://hjarni.com/docs/agent-tokens) lists the exact boundaries. [Privacy and permissions](https://hjarni.com/docs/privacy-and-permissions) explains account, team, and connection access.
+For compatible clients such as Claude Code or Cursor, create an [agent token](https://hjarni.com/docs/agent-tokens) in **Settings > Connections** and grant **no access**, **read**, or **write** at a space or folder. Grants inherit down the tree and can be overridden below it; an agent cannot exceed your own access. Each token can have its own instructions and identity in history. Use the token as a Bearer credential instead of OAuth sign-in.
+
+Restricted sign-in connections and agent tokens see a narrower tool list and cannot use account-wide management tools or the note panel. They still expose a few account-wide details, including your profile, and brain instructions unless disabled for that token. Space and folder instructions, including those from ancestors with **No access**, still apply even with brain instructions disabled. Keep other clients' confidential details out of those instructions; the [agent-token reference](https://hjarni.com/docs/agent-tokens) lists the exact boundaries. [Privacy and permissions](https://hjarni.com/docs/privacy-and-permissions) explains account, team, and connection access.
 
 ## Available tools
 
