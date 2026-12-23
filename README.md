@@ -45,7 +45,7 @@ Connecting makes saved notes available; it does not guarantee retrieval or copy 
 [Note history](https://hjarni.com/docs/note-history) is available on every Hjarni plan. [See a real ChatGPT edit, a restore through Hjarni's web History, and a fresh ChatGPT read](https://hjarni.com/docs/note-history#undo-a-chatgpt-edit).
 
 - **Review saved edits.** Inspect the recorded author and AI client where identified, and compare an earlier note body with the current text. Rapid edits by the same author can be grouped into one revision.
-- **Restore an earlier body.** The whole earlier body becomes a new version; the current title, folder, and other fields stay unchanged. Later body edits you want to keep may need reapplying.
+- **Restore an earlier body.** Restores the whole earlier body as a new version, replacing later body edits. Earlier versions stay in history; the current title, folder, and other fields stay unchanged. Reapply later edits you want to keep.
 - **History lasts as long as the note.** Versions have no separate retention limit and are removed only when the note is permanently purged from Trash.
 - **Recover from Trash.** Deleted notes and folders remain recoverable in Trash for 30 days, subject to account limits.
 
