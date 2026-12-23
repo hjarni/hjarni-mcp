@@ -42,7 +42,14 @@ Connecting makes saved notes available; it does not guarantee retrieval or copy 
 
 ## Review, recover, and export
 
-[Note history and Trash](https://hjarni.com/docs/note-history) let you inspect saved edits and their recorded author or AI client, compare a previous note body with the current text, and restore an earlier body as a new version. Restoring replaces the whole body, including any later edits; the current title, folder, and other fields stay unchanged. Rapid edits by the same author can be grouped into one revision. Deleted notes and folders remain recoverable in Trash for 30 days, subject to account limits. History reviews saved changes; approval before a write depends on the assistant's connection and settings.
+[Note history](https://hjarni.com/docs/note-history) is available on every Hjarni plan. [See a real ChatGPT edit, a restore through Hjarni's web History, and a fresh ChatGPT read](https://hjarni.com/docs/note-history#undo-a-chatgpt-edit).
+
+- **Review saved edits.** Inspect the recorded author and AI client where identified, and compare an earlier note body with the current text. Rapid edits by the same author can be grouped into one revision.
+- **Restore an earlier body.** The whole earlier body becomes a new version; the current title, folder, and other fields stay unchanged. Later body edits you want to keep may need reapplying.
+- **History lasts as long as the note.** Versions have no separate retention limit and are removed only when the note is permanently purged from Trash.
+- **Recover from Trash.** Deleted notes and folders remain recoverable in Trash for 30 days, subject to account limits.
+
+History reviews changes after they are saved; approval before a write depends on the assistant's connection and settings.
 
 [Export and data ownership](https://hjarni.com/docs/export-and-ownership) explains how to download active notes as a Markdown ZIP with folders and attachments, and includes a sample ZIP to inspect without an account. Export is an action in Hjarni, not an MCP tool. The standard Markdown ZIP excludes archived and trashed notes, revision history, and folder instructions; wiki links and attachment URLs may need updating in another app. Personal notes, individual folders, and teams can be exported separately.
 
