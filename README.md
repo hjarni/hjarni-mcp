@@ -44,8 +44,9 @@ Connecting makes saved notes available; it does not guarantee retrieval or copy 
 
 [Note history](https://hjarni.com/docs/note-history) is available on every Hjarni plan. [See a real ChatGPT edit, a restore through Hjarni's web History, and a fresh ChatGPT read](https://hjarni.com/docs/note-history#undo-a-chatgpt-edit).
 
-- **Review saved edits.** Inspect the recorded author and AI client where identified, and compare an earlier note body with the current text. Rapid edits by the same author can be grouped into one revision.
-- **Restore an earlier body.** Restores the whole earlier body as a new version, replacing later body edits. Earlier versions stay in history; the current title, folder, and other fields stay unchanged. Reapply later edits you want to keep.
+- **Review saved edits.** Inspect the recorded author and AI client where identified. In History, **This edit** compares the selected body with the previous saved body; **Since this version** compares it with the current note. Rapid edits by the same author can be grouped into one revision.
+- **Keep later good edits.** Copy the earlier text you need and manually correct only that part of the current note. [Follow the targeted-repair example](https://hjarni.com/docs/note-history#keep-later-edits).
+- **Restore an earlier whole body.** Restores the earlier body as a new version, replacing later body edits. Earlier versions stay in history; the current title, folder, and other fields stay unchanged. Restore buttons and MCP body reverts refuse the restore if the note changed after your review. Read and review the current note again before trying a restore.
 - **History lasts as long as the note.** Versions have no separate retention limit and are removed only when the note is permanently purged from Trash.
 - **Recover from Trash.** Deleted notes and folders remain recoverable in Trash for 30 days, subject to account limits.
 
@@ -125,7 +126,7 @@ The table describes assistant-facing tools. Actual availability depends on the c
 | `notes-delete` | Move a note to Trash (recoverable for 30 days) |
 | `notes-restore` | Restore a note from Trash |
 | `notes-history` | Read a note's revision history: who wrote each version, when, and what changed |
-| `notes-revert` | Revert a note's body to an earlier revision (appends a new revision, so it can be undone) |
+| `notes-revert` | Restore an earlier whole body as a new revision; requires `expected_lock_version` from a fresh `notes-get` read and rejects stale versions |
 | `containers-list` | List folders for organizing notes |
 | `containers-get` | Get a single container with its description and AI instructions |
 | `containers-create` | Create new folders |
@@ -154,7 +155,11 @@ The table describes assistant-facing tools. Actual availability depends on the c
 | `feedback-submit` | Send feedback about Hjarni to the maintainers |
 | `nudges-dismiss` | Dismiss a product suggestion the user declined |
 
-For edits, read the current note first and prefer targeted edits over replacing the full body. Pass its `lock_version` as `expected_lock_version` for stale-write checks. This is not a strict lock: a pure `append_body` call skips that check, and a mismatched version is accepted if the note's latest edit is attributed to the connected user and is older than 30 minutes. Check tool results before reporting success: access and limit refusals can return `ok: false` with a `status`, or `error: true` with an error message. See the [tool and permissions reference](https://hjarni.com/docs/mcp#permissions).
+For `notes-update`, read the current note first and prefer targeted edits over replacing the full body. Its `expected_lock_version` guard is optional: pass the read's `lock_version` when you want a stale-write check. A pure `append_body` call skips that check, and a mismatched version is accepted if the note's latest edit is attributed to the connected user and is older than 30 minutes. These exceptions apply only to `notes-update`.
+
+For `notes-revert`, first read and review the current note with `notes-get`, then pass its `lock_version` as the required `expected_lock_version`, a non-negative integer. Use `notes-history` to choose the earlier revision's `seq`. A missing, invalid or mismatched version refuses the whole-body revert without changing the note, even if the latest edit was yours or happened more than 30 minutes ago. Re-read and review the current body before retrying. `notes-restore` separately recovers a note from Trash.
+
+Check tool results before reporting success: access and limit refusals can return `ok: false` with a `status`, or `error: true` with an error message. See the [tool and permissions reference](https://hjarni.com/docs/mcp#permissions).
 
 ### Built-in prompts
 
