@@ -46,7 +46,7 @@ Connecting makes saved notes available; it does not guarantee retrieval or copy 
 
 - **Review saved edits.** Inspect the recorded author and AI client where identified. In History, **This edit** compares the selected body with the previous saved body; **Since this version** compares it with the current note. Rapid edits by the same author can be grouped into one revision.
 - **Keep later good edits.** Copy the earlier text you need and manually correct only that part of the current note. [Follow the targeted-repair example](https://hjarni.com/docs/note-history#keep-later-edits).
-- **Restore an earlier whole body.** Restores the earlier body as a new version, replacing later body edits. Earlier versions stay in history; the current title, folder, and other fields stay unchanged. Restore buttons and MCP body reverts refuse the restore if the note changed after your review. Read and review the current note again before trying a restore.
+- **Restore an earlier whole body.** Restores the earlier body as a new version, replacing later body edits. Earlier versions stay in history; the current title, folder, and other fields stay unchanged. Restore buttons and MCP body reverts are cancelled if someone or an assistant saves the note after it was reviewed. Automatic wiki-link title updates do not trigger this check; review the current body before restoring after linked titles change.
 - **History lasts as long as the note.** Versions have no separate retention limit and are removed only when the note is permanently purged from Trash.
 - **Recover from Trash.** Deleted notes and folders remain recoverable in Trash for 30 days, subject to account limits.
 
